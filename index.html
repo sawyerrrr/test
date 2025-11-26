@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mount Baker Townhomes</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #FFFFFF;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://mountbakertownhomes.com/wp-content/uploads/2025/08/1-web-or-mls-IMG_3062.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .header-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature {
+            max-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .feature-text {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .cta-button:hover {
+            background-color: #2980b9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark-color);
+            margin: 40px 0 20px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .map-section {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 60px 0;
+            overflow: hidden;
+        }
+
+        .map-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 0;
+            overflow: visible;
+        }
+
+        .map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 0;
+        }
+
+        .highlight {
+            position: absolute;
+            background: rgba(52, 152, 219, 0.3);
+            border: 2px solid #3498db;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            opacity: 0;
+            border-radius: 4px;
+        }
+
+        .sticker {
+            position: absolute;
+            width: 250px;
+            height: auto;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .top-middle {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        area {
+            cursor: pointer;
+        }
+
+        .info-section {
+            padding: 60px 0;
+            background-color: var(--light-color);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-content {
+            padding: 25px;
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .info-text {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .info-link {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .info-link:hover {
+            color: #2980b9;
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-title {
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            max-width: 600px;
+            margin: 0 auto 20px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-links {
+            margin-top: 20px;
+        }
+
+        .footer-link {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .header {
+                padding: 60px 0;
+            }
+
+            .header-title {
+                font-size: 2rem;
+            }
+
+            .header-subtitle {
+                font-size: 1rem;
+            }
+
+            .header-features {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .feature {
+                text-align: center;
+            }
+
+            .map-section {
+                padding: 15px;
+            }
+
+            .highlight {
+                display: none; /* Remove yellow selector on mobile */
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Banner based on mt-baker-sign2.pdf -->
+    <header class="header">
+        <div class="header-container">
+            <h1 class="header-title">Mount Baker Townhomes</h1>
+            <p class="header-subtitle">Modern living in Seattle's vibrant Mount Baker neighborhood, designed for comfort and style.</p>
+
+            <a href="https://mountbakertownhomes.com/?page_id=135" class="cta-button">Schedule a Tour</a>
+
+            <div class="header-features">
+                <div class="feature">
+                    <h3 class="feature-title">INNOVATIVE LIVING</h3>
+                    <p class="feature-text">Smart, energy-efficient homes with minimalist tech features</p>
+                </div>
+
+                <div class="feature">
+                    <h3 class="feature-title">MODERN ELEGANCE</h3>
+                    <p class="feature-text">Sleek design with open layouts and abundant natural light</p>
+                </div>
+
+                <div class="feature">
+                    <h3 class="feature-title">CONTEMPORARY COMFORT</h3>
+                    <p class="feature-text">Spacious interiors with modern kitchens and high ceilings</p>
+                </div>
+
+                <div class="feature">
+                    <h3 class="feature-title">PRIME LOCATION</h3>
+                    <p class="feature-text">Minutes to LightRail, shopping, Lake Washington parks, urban and outdoor balance</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Interactive Unit Map</h2>
+            <p class="section-subtitle">Click on any unit to view its details and floor plans</p>
+
+            <div class="map-container">
+                <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Website.png" usemap="#image-map" alt="Mount Baker Townhomes Layout">
+                <div class="highlight"></div>
+
+                <!-- SOLD STICKERS -->
+
+                <!-- Unit 10 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 1446px; top: 428px;" data-original-top="428" data-original-left="1446">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 11 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 1040px; top: 428px;" data-original-top="428" data-original-left="1040">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 6 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 2444px; top: 432px;" data-original-top="432" data-original-left="2444">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 21 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 381px; top: 720px;" data-original-top="720" data-original-left="381">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 5 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 2447px; top: 889px;" data-original-top="889" data-original-left="2447">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 7 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 2030px; top: 577px;" data-original-top="577" data-original-left="2030">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 18 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 388px; top: 1577px;" data-original-top="1577" data-original-left="388">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 19 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 386px; top: 1333px;" data-original-top="1333" data-original-left="386">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <!-- Unit 20 - SOLD Sticker -->
+                <div class="sticker top-middle" style="left: 385px; top: 1090px;" data-original-top="1090" data-original-left="385">
+                    <img src="https://mountbakertownhomes.com/wp-content/uploads/2025/03/Sold.png" alt="Sold">
+                </div>
+
+                <map name="image-map">
+                    <!-- Model 1 Units (1-4, 9-12) -->
+                    <area target="_self" alt="Unit 1" title="Unit 1" href="https://mountbakertownhomes.com/?page_id=24" coords="2280,1562,2622,1828" shape="rect">
+                    <area target="_self" alt="Unit 2" title="Unit 2" href="https://mountbakertownhomes.com/?page_id=24" coords="2263,1250,2619,1502" shape="rect">
+                    <area target="_self" alt="Unit 3" title="Unit 3" href="https://mountbakertownhomes.com/?page_id=24" coords="1854,1250,2214,1513" shape="rect">
+                    <area target="_self" alt="Unit 4" title="Unit 4" href="https://mountbakertownhomes.com/?page_id=24" coords="1859,1564,2217,1825" shape="rect">
+
+                    <!-- Model 2 Units (5-8, 13-16) -->
+                    <area target="_self" alt="Unit 5" title="Unit 5 - SOLD" href="https://mountbakertownhomes.com/?page_id=31" coords="2269,756,2624,1022" shape="rect">
+                    <area target="_self" alt="Unit 6" title="Unit 6 - SOLD" href="https://mountbakertownhomes.com/?page_id=31" coords="2263,444,2624,707" shape="rect">
+                    <area target="_self" alt="Unit 7" title="Unit 7 - SOLD" href="https://mountbakertownhomes.com/?page_id=31" coords="1851,441,2209,712" shape="rect">
+                    <area target="_self" alt="Unit 8" title="Unit 8" href="https://mountbakertownhomes.com/?page_id=31" coords="1856,759,2214,1027" shape="rect">
+
+                    <!-- Model 1 Units (9-12) -->
+                    <area target="_self" alt="Unit 9" title="Unit 9" href="https://mountbakertownhomes.com/?page_id=24" coords="1270,761,1628,1027" shape="rect">
+                    <area target="_self" alt="Unit 10" title="Unit 10 - SOLD" href="https://mountbakertownhomes.com/?page_id=24" coords="1267,441,1628,718" shape="rect">
+                    <area target="_self" alt="Unit 11" title="Unit 11 - SOLD" href="https://mountbakertownhomes.com/?page_id=24" coords="855,440,1224,714" shape="rect">
+                    <area target="_self" alt="Unit 12" title="Unit 12" href="https://mountbakertownhomes.com/?page_id=24" coords="858,760,1232,1031" shape="rect">
+
+                    <!-- Model 2 Units (13-16) -->
+                    <area target="_self" alt="Unit 13" title="Unit 13" href="https://mountbakertownhomes.com/?page_id=31" coords="1269,1570,1631,1830" shape="rect">
+                    <area target="_self" alt="Unit 14" title="Unit 14" href="https://mountbakertownhomes.com/?page_id=31" coords="1270,1247,1634,1513" shape="rect">
+                    <area target="_self" alt="Unit 15" title="Unit 15" href="https://mountbakertownhomes.com/?page_id=31" coords="863,1255,1227,1510" shape="rect">
+                    <area target="_self" alt="Unit 16" title="Unit 16" href="https://mountbakertownhomes.com/?page_id=31" coords="858,1559,1227,1833" shape="rect">
+
+                    <!-- Model 3 Units (17-20) -->
+                    <area target="_self" alt="Unit 17" title="Unit 17" href="https://mountbakertownhomes.com/?page_id=97" coords="141,1722,632,1912" shape="rect">
+                    <area target="_self" alt="Unit 18" title="Unit 18 - SOLD" href="https://mountbakertownhomes.com/?page_id=97" coords="144,1475,632,1678" shape="rect">
+                    <area target="_self" alt="Unit 19" title="Unit 19 - SOLD" href="https://mountbakertownhomes.com/?page_id=97" coords="141,1233,630,1432" shape="rect">
+                    <area target="_self" alt="Unit 20" title="Unit 20 - SOLD" href="https://mountbakertownhomes.com/?page_id=97" coords="138,986,632,1193" shape="rect">
+
+                    <!-- Model 4 Unit (21) -->
+                    <area target="_self" alt="Unit 21" title="Unit 21 - SOLD" href="https://mountbakertownhomes.com/?page_id=96" coords="141,745,621,938" shape="rect">
+                </map>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer will be inserted here from the separate footer component -->
+
+    <script>
+        // Interactive map functionality
+        function initializeMap(mapId) {
+            const imageMap = document.querySelector(mapId);
+            const img = document.querySelector(`img[usemap="${mapId}"]`);
+            const highlight = document.querySelector('.highlight');
+            const naturalWidth = img.naturalWidth;
+
+            function scaleCoords(coords, scale) {
+                return coords.split(',').map(coord => Math.round(Number(coord) * scale));
+            }
+
+            function updateHighlight(area, scale) {
+                const coords = scaleCoords(area.dataset.originalCoords || area.getAttribute('coords'), scale);
+                highlight.style.left = coords[0] + 'px';
+                highlight.style.top = coords[1] + 'px';
+                highlight.style.width = (coords[2] - coords[0]) + 'px';
+                highlight.style.height = (coords[3] - coords[1]) + 'px';
+                highlight.style.opacity = '1';
+            }
+
+            function resize() {
+                const scale = img.width / naturalWidth;
+                const areas = document.querySelectorAll(`map[name="${mapId.substring(1)}"] area`);
+
+                areas.forEach(area => {
+                    if (!area.dataset.originalCoords) {
+                        area.dataset.originalCoords = area.getAttribute('coords');
+                    }
+                    const newCoords = scaleCoords(area.dataset.originalCoords, scale);
+                    area.setAttribute('coords', newCoords.join(','));
+                });
+
+                // Resize sold stickers
+                const stickers = document.querySelectorAll('.sticker');
+                stickers.forEach(sticker => {
+                    const originalTop = parseFloat(sticker.dataset.originalTop);
+                    const originalLeft = parseFloat(sticker.dataset.originalLeft);
+
+                    if (originalTop) {
+                        sticker.style.top = Math.round(originalTop * scale) + 'px';
+                    }
+
+                    if (originalLeft) {
+                        sticker.style.left = Math.round(originalLeft * scale) + 'px';
+                    }
+
+                    sticker.style.width = Math.round(250 * scale) + 'px';
+                });
+            }
+
+            const areas = document.querySelectorAll(`map[name="${mapId.substring(1)}"] area`);
+            areas.forEach(area => {
+                // Mouse events for desktop only (not mobile)
+                if (window.innerWidth > 768) {
+                    area.addEventListener('mouseenter', () => {
+                        const scale = img.width / naturalWidth;
+                        updateHighlight(area, scale);
+                    });
+
+                    area.addEventListener('mouseleave', () => {
+                        highlight.style.opacity = '0';
+                    });
+                }
+            });
+
+            window.addEventListener('resize', resize);
+            img.addEventListener('load', resize);
+
+            if (img.complete) {
+                resize();
+            }
+        }
+
+        window.addEventListener('load', () => {
+            initializeMap('#image-map');
+        });
+    </script>
+</body>
+</html>
